@@ -201,12 +201,17 @@ function pen(c, W, H, seed) {
   };
   const OFF = "#50347F", P = { n: 0, off: -1, dim: false };
   const icon = (n, x, y, f) => ICON[n].forEach((l, j) => [...l].forEach((k, i) => k === "#" && R(x + i, y + j, 1, 1, P.dim ? OFF : f)));
-  const text = (t, x, y, f, px, down) => {
-    const k = document.createElement("canvas"), n = [...t]; k.width = down ? px : px * n.length; k.height = down ? (px + 1) * n.length : px + 2;
+  // 글자를 여백 있는 칸에 그린 뒤(윗부분 잘림 방지) 실제 글자 크기를 재서 w×h 칸 가운데에 찍는다
+  const text = (t, x, y, w, h, f, px, down) => {
+    const k = document.createElement("canvas"), n = [...t], m = 6; k.width = (down ? px : px * n.length) + m * 2; k.height = (down ? (px + 1) * n.length : px) + m * 2;
     const q = k.getContext("2d", { willReadFrequently: true }); q.font = px + "px " + (px === 12 ? "Galmuri11" : "DotGothic16") + ",sans-serif"; q.textBaseline = "top"; q.fillStyle = "#fff";
-    if (down) n.forEach((o, i) => q.fillText(o, 0, i * (px + 1))); else q.fillText(t, 0, 0);
-    const d = q.getImageData(0, 0, k.width, k.height).data;
-    for (let i = 3; i < d.length; i += 4) if (d[i] > 120) { const m = i >> 2; R(x + m % k.width, y + (m / k.width | 0), 1, 1, P.dim ? OFF : f); }
+    if (down) n.forEach((o, i) => q.fillText(o, m, m + i * (px + 1))); else q.fillText(t, m, m);
+    const d = q.getImageData(0, 0, k.width, k.height).data, dots = [];
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 120) dots.push([(i >> 2) % k.width, (i >> 2) / k.width | 0]);
+    if (!dots.length) return;
+    const xs = dots.map(o => o[0]), ys = dots.map(o => o[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
+    const ox = x + Math.round((w - (Math.max(...xs) - x0 + 1)) / 2) - x0, oy = y + Math.round((h - (Math.max(...ys) - y0 + 1)) / 2) - y0;
+    for (const [i, j] of dots) R(ox + i, oy + j, 1, 1, P.dim ? OFF : f);
   };
   return Object.assign(P, { g, r, R, box, glow, icon, text });
 }
@@ -285,13 +290,13 @@ function street(c, W, H, textEnd, titleEnd, off = -1) {
     plate(P, px, py, iw + 8, ih + 8, f); icon(n, px + 4, py + 4, f);
   });
   // 글자 간판
-  plate(P, vx, vy, 24, 78, NEON.m); text("堕天特区", vx + 4, vy + 5, "#FFC2F6", 16, true);
+  plate(P, vx, vy, 24, 78, NEON.m); text("堕天特区", vx, vy, 24, 78, "#FFC2F6", 16, true);
   const words = [["OPEN", NEON.c, 12], ["喫茶", NEON.p, 16], ["24H", NEON.o, 12], ["ゲーム", NEON.c, 16]];
   let end = 0;
   shops.forEach(([x, w], i) => {
     const [t, f, px] = words[i % 4], tw = px === 12 ? t.length * 8 : t.length * 16, a = Math.max(x + w - tw - 9, end && end + 4), b = base - 31 - px;
     if (a < 0 || a + tw + 8 > W || b < textEnd + 2 && a < btnEnd + 3 || a < vx + 28 && a + tw + 8 > vx - 4) return;
-    end = a + tw + 8; plate(P, a, b, tw + 8, px + 7, f); text(t, a + 5, b + 4, f, px);
+    end = a + tw + 8; plate(P, a, b, tw + 8, px + 7, f); text(t, a, b, tw + 8, px + 7, f, px);
   });
   // 등불, 자판기
   shops.forEach(([x, w], i) => { if (i % 4 === 3) for (let a = x + 6; a < x + w - 8; a += 14) lantern(P, a, base - 24); });
