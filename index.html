@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>타천특구 연애백서</title>
-<meta name="claude:search" content="벤탱글(Ventangle) TRPG 시나리오 합작 '타천특구 연애백서'를 공개하는 한국어 팬 프로젝트 웹사이트. 메인에서 합작 소개와 정보를 읽고, 시나리오 페이지의 카드에서 각 시나리오 링크로 이동한다. 보라색 밤 도시와 네온 간판이 켜진 도트 상점가로 꾸민 사이버펑크 디자인.">
+<meta name="claude:search" content="벤탱글(Ventangle) TRPG 시나리오 합작 '타천특구 연애백서'를 공개하는 한국어 팬 프로젝트 웹사이트. 메인에서 합작 소개와 정보를 읽고, 시나리오 페이지의 카드에서 각 시나리오 링크로 이동한다. 보라색 밤 도시와 네온 간판이 켜진 도트 상점가로 꾸민 사이버펑크 디자인이며, 왼쪽 아래 버튼으로 배경 음악을 켜고 끈다.">
 <style>
-:root{color-scheme:dark;--bg:#0D0620;--panel:#1D0F3F;--cyan:#2FE6E6;--pink:#FF2BD6;--violet:#A24BFF;--ink:#F3ECFF;--sub:#BBA9E0;--line:#43287F;
+:root{--head:65px;color-scheme:dark;--bg:#0D0620;--panel:#1D0F3F;--cyan:#2FE6E6;--pink:#FF2BD6;--violet:#A24BFF;--ink:#F3ECFF;--sub:#BBA9E0;--line:#43287F;
 --tx:Paperlogy,JPMark,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--px:Galmuri11,var(--tx);--jp:DotGothic16,var(--tx)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--tx);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -40,12 +40,13 @@ nav a[aria-current]{color:var(--cyan);border-bottom-color:var(--cyan)}
 
 <main id="view-main">
 <style>
-.hero{position:relative;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;max-height:1100px;overflow:hidden}
+.hero{position:relative;height:calc(100vh - var(--head));height:calc(100svh - var(--head));min-height:540px;max-height:1100px;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;z-index:1;padding-top:clamp(36px,9vh,96px)}
 h1{font-size:clamp(54px,10.4vw,132px);font-weight:400;line-height:1.08;-webkit-text-stroke:.028em var(--ink);text-shadow:.025em 0 var(--pink),-.025em 0 var(--cyan),0 0 .35em #a24bffb3}
 .jp{font:clamp(20px,3vw,34px)/1.3 var(--jp);color:var(--cyan);margin-top:16px}
 .lead{font-size:clamp(17px,1.8vw,21px);margin:18px 0 26px;text-wrap:balance}
+@media(max-width:704px){.lead{max-width:calc(100% - 90px)}}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:2px solid var(--pink);background:var(--bg);color:var(--ink);box-shadow:0 0 16px #ff2bd659;font:700 18px var(--px);text-decoration:none;transition:.2s}
 .btn:hover{background:#4A0F6B;box-shadow:0 0 22px #ff2bd680}
 </style>
@@ -61,7 +62,8 @@ h1{font-size:clamp(54px,10.4vw,132px);font-weight:400;line-height:1.08;-webkit-t
 </section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding-block:clamp(56px,8vw,112px);align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding-block:clamp(28px,3vw,40px) clamp(56px,8vw,112px);align-items:start}
+.hint{padding-top:clamp(40px,5vw,64px);font-size:14px;color:var(--sub);text-align:center}
 .about ul{list-style:none;margin-top:28px}
 .about li{padding:20px 0 20px 30px;border-top:1px solid var(--line);position:relative}
 .about li::before{content:"";position:absolute;left:0;top:30px;width:10px;height:10px;background:var(--cyan)}
@@ -76,6 +78,7 @@ dd{font:700 clamp(20px,2.2vw,26px)/1.3 var(--px);text-align:right}
 dd small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
+<p class="wrap hint">왼쪽 하단의 재생 버튼을 누르면 음악이 재생됩니다.</p>
 <section class="wrap about">
   <div>
     <h2>ABOUT</h2>
@@ -125,17 +128,34 @@ a.go:hover h3{color:var(--cyan)}
 
 <style>
 footer{background:var(--panel);border-top:1px solid var(--line);padding-block:40px 52px;font-size:15px;color:var(--sub)}
-footer .host{color:var(--ink);font-size:17px;margin-bottom:18px}
-footer .host span{display:inline-block;margin-left:10px;color:var(--ink)}
-footer p+p+p{margin-top:12px}
+footer p+p{margin-top:12px}
 footer [lang=ja]{font-family:var(--tx);word-break:normal;line-break:strict}
 footer p{max-width:980px}
 </style>
 <footer><div class="wrap">
-  <p class="host">주최 미츠 <span>X @michu_TRPG</span></p>
   <p lang="ja">※ 本プロジェクトは、「著：神谷涼／ZQワークス」が権利を有する『Ventangle』の二次創作です。本プロジェクトは、原著作者の権利を侵害する意図はありません。また、各シナリオの著作権は、それぞれのシナリオ制作者に帰属します。</p>
   <p>※ 이 프로젝트는 「저: 카미야 료／ZQ웍스」가 권리를 보유한 『Ventangle』의 2차 창작입니다. 이 프로젝트는 원저작자의 권리를 침해할 의도가 없습니다. 또한 각 시나리오의 저작권은 해당 시나리오의 저작자에게 귀속됩니다.</p>
 </div></footer>
+
+<style>
+/* 화면 왼쪽 아래에 따라다니는 음악 플레이어 */
+.music{position:fixed;z-index:6;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;background:var(--bg);border:2px solid var(--pink);font-size:15px;color:var(--sub);white-space:nowrap;box-shadow:0 4px 18px #0009}
+.music.on{border-color:var(--cyan)}
+#play{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+#play:hover{background:#4A0F6B}
+#play svg{width:20px;height:20px;shape-rendering:crispEdges;fill:currentColor}
+#play .stop,.on #play .go-on{display:none}
+.on #play{color:var(--cyan)}.on #play .stop{display:block}
+.song{padding:0 16px 0 14px}
+.song a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px;margin-right:6px}
+.song a:hover{color:var(--cyan)}
+footer{padding-bottom:104px}
+</style>
+<aside class="music" id="music" aria-label="배경 음악">
+  <button id="play" type="button" aria-label="음악 재생" title="음악 재생"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="go-on" d="M2 0h2v1h1v1h1v1h1v1h1v2H7v1H6v1H5v1H4v1H2z"/><path class="stop" d="M1 1h8v8H1z"/></svg></button>
+  <span class="song"><a href="https://note.com/rengokuteien/n/na84ab32852ae" target="_blank" rel="noopener">Crazy Cat</a><span lang="ja">煉獄庭園</span></span>
+  <audio id="bgm" src="crazy-cat.mp3" loop preload="none"></audio>
+</aside>
 
 <!-- 글꼴 데이터(아주 긴 줄): 지우거나 고치지 마세요. 모두 SIL Open Font License 1.1 글꼴입니다.
      Paperlogy (c) 2024 PT& / Galmuri (c) 2019-2025 Lee Minseo / DotGothic16, IBM Plex Sans JP: 각 저작권자 -->
@@ -279,7 +299,7 @@ function street(c, W, H, textEnd, titleEnd, off = -1) {
   const shops = [];
   for (let x = -6, k = 0; x < W; k++) { const w = 46 + r() * 26 | 0, h = 42 + r() * 12 | 0; shop(P, x, w, base, h, cols[k % 4], k); shops.push([x, w, base - h]); x += w; }
   // 전깃줄
-  for (const [y0, sag] of [[base - 62, 9], [base - 57, 13]]) for (let x = 0; x < W; x++) R(x, y0 + sag * Math.sin((x % 120) / 120 * Math.PI), 1, 1, "#0D0620");
+  if (base - 62 > textEnd - 14) for (const [y0, sag] of [[base - 62, 9], [base - 57, 13]]) for (let x = 0; x < W; x++) R(x, y0 + sag * Math.sin((x % 120) / 120 * Math.PI), 1, 1, "#0D0620");
   const vx = narrow ? W - 30 : W * .6 | 0, vy = narrow ? base - 92 : Math.min(base - 84, Math.max(base - 118, titleEnd + 5)) | 0;
   // 지붕 위 네온 간판
   const kinds = ["bowl", "cat", "cup", "umb", "arrow"], hue = [NEON.c, NEON.m, NEON.o, "#C78BFF", NEON.p];
@@ -299,7 +319,7 @@ function street(c, W, H, textEnd, titleEnd, off = -1) {
     end = a + tw + 8; plate(P, a, b, tw + 8, px + 7, f); text(t, a, b, tw + 8, px + 7, f, px);
   });
   // 등불, 자판기
-  shops.forEach(([x, w], i) => { if (i % 4 === 3) for (let a = x + 6; a < x + w - 8; a += 14) lantern(P, a, base - 24); });
+  shops.forEach(([x, w], i) => { if (i % 4 === 3) for (let a = x + 6; a < x + w - 8; a += 14) if (a < vx - 8 || a > vx + 25) lantern(P, a, base - 24); });
   shops.forEach(([x], i) => {
     if (i % 3 !== 1) return; const f = i % 2 ? NEON.c : NEON.m;
     R(x - 7, base - 22, 14, 22, "#3B1A86"); P.box(x - 7, base - 22, 14, 22, f); R(x - 5, base - 20, 10, 9, "#F3ECFF"); for (let a = 0; a < 9; a += 3) { R(x - 4 + a, base - 19, 1, 3, NEON.m); R(x - 4 + a, base - 15, 1, 3, "#5B35C4"); } R(x - 5, base - 6, 10, 3, "#12062E");
@@ -355,6 +375,14 @@ SCENARIOS.forEach((s, i) => {
   else { const c = el("canvas"); c.setAttribute("aria-hidden", "true"); cover(c, 300 + i * 71); pic.append(c); }
   go.append(pic, el("h3", "", s.title)); card.append(go, el("p", "", s.author)); $("cards").append(card);
 });
+
+// 음악: ▶를 누르면 재생되며 ■로 바뀌고, ■를 누르면 멈추고 ▶로 돌아온다. 페이지를 옮겨도 이어진다
+const bgm = $("bgm"), play = $("play");
+bgm.volume = .4;
+const mark = () => { const on = !bgm.paused, t = on ? "음악 정지" : "음악 재생"; $("music").classList.toggle("on", on); play.setAttribute("aria-label", t); play.title = t; };
+bgm.addEventListener("play", mark); bgm.addEventListener("pause", mark);
+bgm.addEventListener("error", () => { play.disabled = true; play.title = "음악 파일(crazy-cat.mp3)을 찾을 수 없어요"; play.style.opacity = .4; });
+play.addEventListener("click", () => { if (bgm.paused) bgm.play().catch(mark); else { bgm.pause(); bgm.currentTime = 0; } });
 
 // 페이지 전환
 function route() {
